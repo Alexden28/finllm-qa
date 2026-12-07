@@ -40,9 +40,12 @@ The errors are the kind a busy reader misses (verbatim):
 
 ### How far to trust the checker
 
-Two hand audits, each on a model not read during development (Qwen outputs were used to find
-parser bugs). Each sample is 60 findings and 45 unflagged commentaries, with a one-line reason per
-case in [`reports/audit.csv`](reports/audit.csv) and [`reports/audit_granite.csv`](reports/audit_granite.csv).
+Two audits, each on a model not read during development (Qwen outputs were used to find
+parser bugs). Each sample is 60 findings and 45 unflagged commentaries, labelled case by case
+against the brief with an AI assistant (Claude), with a one-line reason per case in
+[`reports/audit.csv`](reports/audit.csv) and [`reports/audit_granite.csv`](reports/audit_granite.csv).
+The labels are not from a human annotator; a human second annotator, to measure agreement, is the
+next step.
 
 | | Audit 1: SmolLM2, checker `ae88bc0` | Audit 2: Granite 3.3 2B, checker `b76330e` |
 | --- | --- | --- |
@@ -147,7 +150,7 @@ flowchart LR
         ent["companies, periods,<br/>unsupported claims"]
     end
     checker --> findings["findings: contradicted<br/>or unverifiable"]
-    findings --> out["LLM error rates,<br/>benchmark recall, hand audits"]
+    findings --> out["LLM error rates,<br/>benchmark recall, audits"]
 ```
 
 ## Performance
